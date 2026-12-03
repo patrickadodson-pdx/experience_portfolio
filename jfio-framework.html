@@ -67,6 +67,15 @@ p{margin:0 0 16px;text-wrap:pretty}
 .dropmenu a:hover{background:var(--greenwash);color:var(--ink);text-decoration:none}
 .dropmenu a.here{color:var(--green);font-weight:500}
 @media(max-width:900px){.drop{margin-left:14px}.drop>summary{font-size:11px}}
+/* phone: brand on its own line, nav below, dropdown spans the bar */
+@media(max-width:700px){
+ .top .wrap{height:auto;flex-wrap:wrap;row-gap:6px;padding-top:10px;padding-bottom:10px;position:relative}
+ .brand{flex:1 1 100%}
+ .nav{flex:1 1 100%;justify-content:flex-start;gap:6px 16px}
+ .nav a,.drop{margin-left:0}
+ .drop{position:static}
+ .dropmenu{left:16px;right:16px;top:calc(100% + 2px);min-width:0}
+}
 
 /* ---- hero ---- */
 .hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
@@ -648,7 +657,7 @@ footer .fmeta{font-family:var(--mono);font-size:12px;color:var(--gray)}
  <div class="sec-head">
  <div class="eyebrow">Appendix</div>
  <h2>The objective menu.</h2>
- <p class="sub">The five objectives and the common ways clients phrase them, adapted from the XPLANE Account Services Field Guide. Use the phrasings as starting points for the Outcome stage. The team should rewrite them in its own words.</p>
+ <p class="sub">The five objectives and the common ways clients phrase them. Use the phrasings as starting points for the Outcome stage. The team should rewrite them in its own words.</p>
  </div>
  <table class="tbl stack">
  <thead><tr><th>Objective</th><th>Common phrasings</th></tr></thead>
@@ -686,7 +695,7 @@ footer .fmeta{font-family:var(--mono);font-size:12px;color:var(--gray)}
  <div class="routes" style="margin-top:16px">
  <div class="route umber">
  <h3>Open a conversation</h3>
- <p>If your team is facing work nobody has written a brief for yet, that is a conversation I would like to have.</p>
+ <p>If your team is facing work nobody has written a brief for yet, let's chat.</p>
  <a class="go" href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com &rarr;</a>
  </div>
  </div>

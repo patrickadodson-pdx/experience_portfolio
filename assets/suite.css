@@ -55,6 +55,15 @@ p{margin:0 0 16px;text-wrap:pretty}
 .dropmenu a:hover{background:var(--greenwash);color:var(--ink);text-decoration:none}
 .dropmenu a.here{color:var(--green);font-weight:500}
 @media(max-width:900px){.drop{margin-left:14px}.drop>summary{font-size:11px}}
+/* phone: brand on its own line, nav below, dropdown spans the bar */
+@media(max-width:700px){
+ .top .wrap{height:auto;flex-wrap:wrap;row-gap:6px;padding-top:10px;padding-bottom:10px;position:relative}
+ .brand{flex:1 1 100%}
+ .nav{flex:1 1 100%;justify-content:flex-start;gap:6px 16px}
+ .nav a,.drop{margin-left:0}
+ .drop{position:static}
+ .dropmenu{left:16px;right:16px;top:calc(100% + 2px);min-width:0}
+}
 
 /* ---- hero ---- */
 .hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
