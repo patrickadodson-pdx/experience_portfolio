@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trust Triangle</title>
+<meta name="description" content="The Trust Triangle: a diagnostic for locating where trust is at risk across shared goals and aligned strategies, two-way communication, and a history of promises kept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Perspective Suite shared shell (inlined; source: assets/suite.css) ===== */
+/* ============================================================
+ Perspective Suite - shared shell
+ Paper-and-forest design system. One frame, every page inherits.
+ Page-specific diagram CSS lives in each page's own <style> block.
+ ============================================================ */
+
+:root{
+ --ink:#181b1a; --graphite:#2b302e; --gray:#5b6360; --muted:#79817d;
+ --paper:#e9ebe9; --card:#ffffff; --line:#d4d8d5;
+ --green:#1e4d34; --green2:#2c6a48; --greenwash:#eef3ef; --greenline:#cde0d3;
+ --umber:#824f30; --umber2:#9c6741; --umberwash:#f2ebe3; --umberline:#e3d3c4;
+ --disp:"Barlow Condensed",Arial,sans-serif;
+ --body:"Inter",Arial,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+ font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--green2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.06;letter-spacing:.01em;margin:0;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--umber);margin:0 0 14px}
+.eyebrow.g{color:var(--green2)}
+
+/* ---- top bar: shared brand + suite nav ---- */
+.top{position:sticky;top:0;z-index:40;background:rgba(233,235,233,.9);
+ backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ink);font-weight:500;white-space:nowrap}
+.brand b{color:var(--green)}
+.brand a{color:inherit}
+.brand a:hover{text-decoration:none}
+.nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-left:20px}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.nav a.here{color:var(--green);font-weight:500}
+.nav a.hub{color:var(--umber)}
+@media(max-width:900px){.nav a{margin-left:14px;font-size:11px}}
+
+/* "Other perspectives" dropdown (no-JS, touch-safe via <details>) */
+.drop{position:relative;margin-left:20px}
+.drop>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary::after{content:" \25BE";color:var(--umber);margin-left:3px}
+.drop>summary:hover{color:var(--ink)}
+.drop.hascur>summary{color:var(--green);font-weight:500}
+.dropmenu{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);border:1px solid var(--line);
+ min-width:210px;padding:6px 0;box-shadow:0 8px 28px rgba(24,27,26,.12);z-index:50}
+.dropmenu a{display:block;margin:0;padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+ text-transform:uppercase;color:var(--gray)}
+.dropmenu a:hover{background:var(--greenwash);color:var(--ink);text-decoration:none}
+.dropmenu a.here{color:var(--green);font-weight:500}
+@media(max-width:900px){.drop{margin-left:14px}.drop>summary{font-size:11px}}
+
+/* ---- hero ---- */
+.hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--umber);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:700;letter-spacing:0;max-width:20ch}
+.hero .lede{font-size:19px;max-width:66ch;margin-top:22px;color:var(--graphite)}
+.hero .lede2{font-size:16px;max-width:66ch;margin-top:14px;color:var(--gray)}
+.hero .rule{width:60px;height:3px;background:var(--umber);margin:26px 0 0}
+.hero .disciplines{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .disciplines span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);
+ background:var(--card);border:1px solid var(--line);border-radius:2px;padding:5px 11px}
+
+/* ---- section shell ---- */
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:80ch;margin-bottom:32px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:600}
+.sec-head .sub{color:var(--gray);margin-top:12px;font-size:16.5px;max-width:72ch}
+
+/* ---- diagram shell (site convention) ---- */
+.dwrap{border:1px solid var(--line);background:var(--card);padding:26px 26px 28px;margin:6px 0 4px}
+.dcap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:22px}
+.dcap b{color:var(--umber)}
+.note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:20px;max-width:72ch;line-height:1.6}
+
+/* ---- reusable POV callout pair (opinionated vs observer) ---- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+.pcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);padding:20px 22px}
+.pcard.um{border-top-color:var(--umber)}
+.pcard .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pcard h4{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:8px}
+.pcard p{font-size:14px;color:var(--graphite);line-height:1.55;margin:0}
+.implic{margin-top:16px;background:var(--umberwash);border:1px solid var(--umberline);border-radius:2px;padding:22px 26px}
+.implic .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--umber);margin-bottom:8px}
+.implic p{font-size:15px;color:var(--graphite);line-height:1.6;margin:0}
+.implic.g{background:var(--greenwash);border-color:var(--greenline)}
+.implic.g .lab{color:var(--green2)}
+
+/* ---- the POV "sermon" block (first-person, opinionated) ---- */
+.pov{max-width:76ch}
+.pov p{font-size:17px;color:var(--graphite);margin:0 0 18px}
+.pov p strong{color:var(--ink);font-weight:600}
+.povmark{border-left:3px solid var(--umber);background:var(--umberwash);padding:20px 24px;margin:8px 0 24px}
+.povmark p{margin:0;font-size:17px;color:var(--graphite)}
+.povmark.g{border-left-color:var(--green);background:var(--greenwash)}
+
+/* ---- reusable maturity / readiness ladder ---- */
+.mat{display:flex;flex-direction:column;gap:6px}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);padding:16px 18px;align-items:start}
+.stage .sn{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--muted);line-height:1;text-align:center}
+.stage .sname{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:4px}
+.stage .slook{font-size:14px;color:var(--graphite);line-height:1.5;margin:0 0 8px}
+.stage .snext{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--gray);line-height:1.45}
+.stage .snext b{color:var(--umber);font-weight:500}
+.stage.top{border-color:var(--greenline);background:var(--greenwash);border-left:3px solid var(--green)}
+.stage.top .sn{color:var(--green)}
+.stage.top .snext b{color:var(--green2)}
+
+/* ---- generic content cards (record, method) ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);background:var(--card);border-top:3px solid var(--green);padding:22px 24px}
+.gcard.um{border-top-color:var(--umber)}
+.gcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.gcard h3{font-family:var(--disp);font-weight:600;font-size:21px;color:var(--ink);margin-bottom:8px}
+.gcard p{font-size:14.5px;color:var(--graphite);line-height:1.55;margin:0}
+.gcard .metrics{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.gcard .metric b{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--green);display:block;line-height:1.1}
+.gcard.um .metric b{color:var(--umber)}
+.gcard .metric span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- where to go ---- */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:680px){.routes{grid-template-columns:1fr}}
+.route{border:1px solid var(--line);background:var(--card);padding:24px}
+.route.umber{border-top:3px solid var(--umber)}
+.route.green{border-top:3px solid var(--green)}
+.route h3{font-family:var(--disp);font-weight:600;font-size:22px;margin-bottom:8px}
+.route p{font-size:15px;color:var(--gray);margin-bottom:16px}
+.route .go{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--green2)}
+
+/* ---- footer ---- */
+footer{padding:40px 0 60px}
+footer .fx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
+footer .fname{font-family:var(--disp);font-weight:600;font-size:20px;color:var(--ink)}
+footer .fmeta{font-family:var(--mono);font-size:12px;color:var(--gray)}
+
+/* ---- shared pill component (layer stacks) ---- */
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-family:var(--body);font-size:11.5px;padding:3px 9px;border-radius:2px;background:var(--card);color:var(--graphite);border:1px solid var(--line)}
+.pill.hl{background:var(--umberwash);border-color:var(--umberline);color:var(--umber);font-weight:600}
+.pill.g{background:var(--greenwash);border-color:var(--greenline);color:var(--green);font-weight:600}
+
+</style>
+<style>
+ /* VOICE: a practitioner's field note, calm and direct, in the Perspective Suite register.
+    IDEA: a facilitator's planning wall: six stages stacked, read down to plan and up to run.
+    PICTURE: the six-stage diagram, drawn inline, signals marked as the checkpoint.
+    COLOUR and TYPE: the suite's paper-and-forest system; green for the plan, umber for the delta.
+    LAYOUT: suite hero, a section index, then one reading column with wide tables and cards. */
+ :root{color-scheme:light}
+ *{min-width:0}
+ body{overflow-x:clip}
+ html{scroll-padding-top:120px}
+
+ /* section index */
+ .toc{position:sticky;top:58px;z-index:30;background:rgba(233,235,233,.94);border-bottom:1px solid var(--line)}
+ .toc .wrap{display:flex;gap:6px 18px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+ .toc a{flex:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+ .toc a:hover{color:var(--green);text-decoration:none}
+ @media(max-width:900px){.toc{position:static}}
+
+ /* lists and text */
+ .qlist{max-width:76ch;margin:6px 0 26px;padding-left:22px}
+ .qlist li{font-size:16.5px;color:var(--graphite);margin-bottom:8px;line-height:1.55}
+ .qlist li b{color:var(--ink)}
+ .qlist.walk li::marker{color:var(--umber);font-weight:600}
+ .brief-note{font-size:15px;color:var(--gray);margin-top:18px;max-width:76ch}
+ .h3{font-family:var(--disp);font-weight:600;font-size:24px;color:var(--ink);margin:40px 0 12px}
+ .h3.big{font-size:30px;margin-top:52px}
+ .sub2{color:var(--gray);font-size:15.5px;margin:-4px 0 14px}
+ .tight{margin:4px 0 14px;padding-left:20px}
+ .tight li{font-size:15px;color:var(--graphite);margin-bottom:4px}
+
+ /* diagram */
+ .dwrap{max-width:900px}
+ svg.fw{display:block;width:100%;height:auto}
+ .stg rect{fill:#fff;stroke:#c4cac6;stroke-width:1.25}
+ .stg.hl rect{fill:var(--greenwash);stroke:var(--green);stroke-width:2}
+ .stg .nm{font-family:var(--disp);font-weight:600;font-size:18px;fill:var(--ink);text-anchor:middle}
+ .stg .qq{font-family:var(--body);font-size:12.5px;fill:var(--gray);text-anchor:middle}
+ .stg.hl .qq{fill:var(--graphite)}
+ .arw{fill:none;stroke:#79817d;stroke-width:1.25}
+ .loop{fill:none;stroke:var(--umber);stroke-width:1.6;stroke-dasharray:5 4}
+ .sl,.dl{font-family:var(--disp);font-weight:600;font-size:17px;fill:var(--ink)}
+ .dl{fill:var(--umber)}
+ .sq,.dq{font-family:var(--body);font-size:12.5px;fill:var(--gray)}
+ .th{font-family:var(--body);font-size:12px;fill:var(--muted)}
+ .thr rect{stroke-width:1.25}
+ .thr.g rect{fill:var(--greenwash);stroke:var(--greenline)}
+ .thr.u rect{fill:var(--umberwash);stroke:var(--umberline)}
+ .tn{font-family:var(--disp);font-weight:600;font-size:18px;fill:var(--ink)}
+ .tq{font-family:var(--body);font-size:13px;fill:var(--graphite)}
+
+ /* stages */
+ .stage{grid-template-columns:52px minmax(0,1fr);padding:22px 24px;background:var(--card)}
+ .stage .sn{font-size:34px}
+ .stage .sname{font-size:24px}
+ .stage .slook.q{font-size:16px;color:var(--umber);font-weight:500;margin-bottom:12px}
+ .stage.top .slook.q{color:var(--green2)}
+ .sbody{font-size:15.5px;color:var(--graphite);line-height:1.6;margin:0 0 12px;max-width:74ch}
+ .pills.obj{margin:4px 0 14px;gap:6px}
+ .pills.obj .pill{font-size:13px;padding:4px 10px}
+
+ /* rungs and direction cards */
+ .rungs,.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+ @media(max-width:760px){.rungs,.dirs{grid-template-columns:minmax(0,1fr)}}
+ .rung{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--umber);padding:18px 20px}
+ .rung.g{border-top-color:var(--green);background:var(--greenwash)}
+ .rung .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+ .rung h4{font-family:var(--disp);font-weight:600;font-size:21px;margin-bottom:6px}
+ .rung p{font-size:14.5px;color:var(--graphite);margin:0 0 10px;line-height:1.5}
+ .rung dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+ .rung dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+ .rung dd{margin:0;color:var(--ink)}
+ .dirs .pcard{background:var(--card)}
+ .implic,.povmark{max-width:900px}
+
+ /* tables */
+ .tbl{width:100%;max-width:960px;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:15px;margin-top:6px}
+ .tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);text-align:left;font-weight:500;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--paper)}
+ .tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--graphite);line-height:1.55}
+ .tbl td:first-child{white-space:nowrap;color:var(--ink);width:1%}
+ .tbl tr:last-child td{border-bottom:0}
+ .tbl tr.hlrow td{background:var(--greenwash)}
+ @media(max-width:600px){
+  .tbl{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .stack td{display:block;border:0;padding:3px 0;width:auto!important;white-space:normal!important}
+  .stack td:first-child{font-size:15.5px}
+  .stage{grid-template-columns:minmax(0,1fr);padding:18px}
+  .stage .sn{text-align:left;font-size:24px}
+ }
+ .hero .ast{color:var(--umber)}
+ .hero .fn{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--umber);margin:10px 0 0}
+ .hero h1{max-width:none}
+ @media(min-width:601px){.hero h1{white-space:nowrap}}
+ /* triangle */
+ svg.tt{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+ .tri{fill:var(--greenwash);stroke:var(--green);stroke-width:2;stroke-linejoin:round}
+ .crack{fill:none;stroke:var(--umber);stroke-width:2;stroke-linejoin:round}
+ .vx{fill:var(--green)}
+ .vx.u{fill:var(--umber)}
+ .cl{font-family:var(--disp);font-weight:600;font-size:19px;fill:var(--ink)}
+ .cl.u{fill:var(--umber)}
+ .cq{font-family:var(--body);font-size:12.5px;fill:var(--gray)}
+ .cw{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;fill:var(--umber)}
+ .tw{font-family:var(--disp);font-weight:700;font-size:46px;fill:var(--green)}
+ .tq{font-family:var(--body);font-size:13px;fill:var(--graphite)}
+ /* corners */
+ .corners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ @media(max-width:860px){.corners{grid-template-columns:minmax(0,1fr)}}
+ .corner{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:22px 22px 18px;display:flex;flex-direction:column}
+ .corner.u{border-top-color:var(--umber)}
+ .corner .lab,.sig .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+ .corner h3{font-family:var(--disp);font-weight:600;font-size:22px;margin-bottom:10px}
+ .corner .cqq{font-size:15.5px;color:var(--green2);font-weight:500;line-height:1.45}
+ .corner.u .cqq{color:var(--umber)}
+ .corner p{font-size:14.5px;color:var(--graphite);line-height:1.55;margin:0 0 12px}
+ .sig{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+ .sig ul{margin:0;padding-left:18px}
+ .sig li{font-size:14px;color:var(--graphite);line-height:1.5;margin-bottom:6px}
+ .rung.u{border-top-color:var(--umber);background:var(--umberwash)}
+ .steps li{margin-bottom:12px}
+ .gcard .go{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--green2)}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="wrap">
+ <div class="brand"><a href="index.html">Patrick&nbsp;Dodson&nbsp;<b>/</b>&nbsp;Experience&nbsp;Portfolio</a></div>
+ <nav class="nav">
+ <a href="adoption-change.html">Adoption &amp; Change</a>
+ <a href="gtm-bizdev.html">GTM &amp; BizDev</a>
+ <details class="drop hascur">
+ <summary>Insights</summary>
+ <div class="dropmenu">
+ <a href="data-analytics.html">Data &amp; Analytics</a>
+ <a href="ai-factory.html">AI Factory</a>
+ <a href="enterprise-ai-stack.html">Enterprise AI Stack</a>
+ <a href="ai-retail.html">AI in Retail</a>
+ <a href="cloud-computing.html">Cloud Computing</a>
+ <a href="ai-at-work.html">AI at Work</a>
+ <a href="ai-coding-tools.html">AI Coding Tools</a>
+ <a href="jfio-framework.html">The JFIO Framework</a>
+ <a href="trust-triangle.html" class="here">The Trust Triangle</a>
+ </div>
+ </details>
+ <a href="index.html" class="hub">Hub</a>
+ </nav>
+ </div>
+</div>
+
+
+<!-- HERO -->
+<header class="hero">
+ <div class="wrap">
+ <div class="kicker">Change &amp; Transformation &middot; Insights</div>
+ <h1>The Trust Triangle</h1>
+ <p class="lede">A diagnostic for locating where trust is at risk, and a shared language for naming friction before it hardens into resistance.</p>
+ <p class="lede2">Trust rests on three core factors: shared goals and aligned strategies, two-way communication, and a history of promises kept. When any one of them breaks or comes under stress, trust falters. This model helps a team find which factor is carrying the strain, so the conversation can be about the factor and not about the person.</p>
+ <div class="rule"></div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+ <div class="wrap">
+ <a href="#glance">At a glance</a>
+ <a href="#corners">The three corners</a>
+ <a href="#triangle">Shared understanding</a>
+ <a href="#diagnose">Using it to diagnose</a>
+ <a href="#alignment">False alignment</a>
+ <a href="#practice">In practice</a>
+ </div>
+</nav>
+
+<!-- AT A GLANCE -->
+<section id="glance">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The model at a glance</div>
+ <h2>Trust falters when any corner breaks or comes under stress.</h2>
+ </div>
+ <div class="dwrap">
+ <div class="dcap"><b>The Trust Triangle</b></div>
+ <svg class="tt" viewBox="0 0 760 530" role="img" aria-label="The Trust Triangle. Top corner: shared goals and aligned strategies. Bottom left: two-way communication. Bottom right: a history of promises kept, the most dangerous to break and the hardest to rebuild. Trust falters when any corner breaks or comes under stress.">
+ <polygon class="tri" points="380,80 150,428 610,428"/>
+ <circle class="vx" cx="380" cy="80" r="9"/>
+ <circle class="vx" cx="150" cy="428" r="9"/>
+ <circle class="vx u" cx="610" cy="428" r="9"/>
+
+ <text class="cl" x="380" y="34" text-anchor="middle">Shared Goals and Aligned Strategies</text>
+ <text class="cq" x="380" y="54" text-anchor="middle">Are we on the same team, aiming at the same outcomes, by the same route?</text>
+
+ <text class="tw" x="380" y="292" text-anchor="middle">Trust</text>
+ <text class="tq" x="380" y="320" text-anchor="middle">falters when any corner</text>
+ <text class="tq" x="380" y="337" text-anchor="middle">breaks or comes under stress</text>
+
+ <text class="cl" x="150" y="464" text-anchor="middle">Two-Way Communication</text>
+ <text class="cq" x="150" y="484" text-anchor="middle">Do people feel seen, heard, and engaged?</text>
+
+ <text class="cl u" x="610" y="464" text-anchor="middle">A History of Promises Kept</text>
+ <text class="cq" x="610" y="484" text-anchor="middle">Have we done what we said we would?</text>
+ <text class="cw" x="610" y="503" text-anchor="middle">(Most dangerous to break,</text>
+ <text class="cw" x="610" y="518" text-anchor="middle">hardest to rebuild)</text>
+ </svg>
+ </div>
+ <p class="note">All three corners carry weight. Strength in two does not make up for a break in the third.</p>
+ </div>
+</section>
+
+<!-- THREE CORNERS -->
+<section id="corners">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The three corners</div>
+ <h2>Each corner asks one question, and each shows stress in its own way.</h2>
+ </div>
+ <div class="corners">
+ <div class="corner">
+ <div class="lab">Corner one</div>
+ <h3>Shared Goals and Aligned Strategies</h3>
+ <p class="cqq">Do we believe we're on the same team, aiming for the same outcomes, and agreed on how we'll get there?</p>
+ <p>Agreement on the goal is not enough on its own. Two groups can want the same result and still pull against each other if they disagree on the route, the priorities, or what gets traded away.</p>
+ <div class="sig"><div class="lab">Signs of stress</div>
+ <ul>
+ <li>Teams describe the goal the same way but argue about every decision that follows.</li>
+ <li>Priorities shift depending on who is in the room.</li>
+ <li>Internal contests get more energy than the work itself.</li>
+ </ul></div>
+ </div>
+ <div class="corner">
+ <div class="lab">Corner two</div>
+ <h3>Two-Way Communication</h3>
+ <p class="cqq">Do people feel seen, heard, and engaged, and not just managed?</p>
+ <p>Communication that only flows down is broadcasting. Two-way communication means people can raise a concern, see it considered, and hear back what happened to it.</p>
+ <div class="sig"><div class="lab">Signs of stress</div>
+ <ul>
+ <li>Questions stop coming, and silence is mistaken for agreement.</li>
+ <li>Concerns surface in hallways and side channels instead of the meeting.</li>
+ <li>Messages arrive polished and final, with no way to shape them.</li>
+ <li>Condescension or deflection when someone pushes back.</li>
+ </ul></div>
+ </div>
+ <div class="corner u">
+ <div class="lab">Corner three</div>
+ <h3>A History of Promises Kept</h3>
+ <p class="cqq">Have leaders and colleagues done what they said they would?</p>
+ <p>This is the most dangerous corner to break and the hardest to rebuild. Goals and communication can be repaired in a room. A track record can only be repaired over time, one kept commitment after another.</p>
+ <div class="sig"><div class="lab">Signs of stress</div>
+ <ul>
+ <li>"We've heard this before." Change fatigue from earlier efforts that never landed.</li>
+ <li>Announcements without follow-through, or gestures without substance.</li>
+ <li>Direction that changes without explanation.</li>
+ <li>Leaders managing perception instead of delivering.</li>
+ <li>Absence of leadership asking for or appreciating feedback.</li>
+ </ul></div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- WHY A TRIANGLE -->
+<section id="triangle">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The power of an external framework for shared understanding</div>
+ <h2>A shape everyone can point at.</h2>
+ </div>
+ <div class="pov">
+ <p>Trust conversations go badly when they turn personal. "You don't trust me" invites defense. "I think we're under stress on promises kept" invites a look at the record. The triangle moves the conversation from the person to the corner.</p>
+ <p>A triangle also works well in a room. It takes the heat out of direct confrontation, keeps a group focused on a common purpose, and makes sure each side of a problem gets looked at, not just the loudest one.</p>
+ <p>And because it has only three corners, people remember it. Once a team has used it, they can refer back to it on their own, and name the corner they feel slipping before the friction hardens into resistance.</p>
+ </div>
+ <div class="implic">
+ <div class="lab">The precondition: psychological safety</div>
+ <p>The model is only useful and effective under a blanket of psychological safety across the organization or team using it. It is a framework for healthy conflict and exploration in the pursuit of alignment. If team members are operating from fear, in survive mode, they won't venture into the vulnerability it takes to discuss the framework openly.</p>
+ </div>
+ </div>
+</section>
+
+<!-- DIAGNOSE -->
+<section id="diagnose">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Using it to diagnose</div>
+ <h2>Locate the issue before you try to fix it.</h2>
+ <p class="sub">The triangle works best as a quick, shared read on where trust is at risk. It can run in a single working session or as part of a broader assessment.</p>
+ </div>
+ <ol class="qlist steps">
+ <li><b>Introduce the corners and their questions.</b> Everyone needs the same three questions in front of them before anyone answers.</li>
+ <li><b>Locate the friction on your own, first.</b> Each person marks where they feel the strain, silently and independently, so the first voice in the room doesn't set the answer.</li>
+ <li><b>Compare where people placed it.</b> Clusters show a shared concern. Spread shows the team is experiencing different problems, which is a finding in itself.</li>
+ <li><b>Name the corner, not the culprit.</b> Describe what is happening at that corner: the decisions, the messages, the commitments. Keep it about the corner.</li>
+ <li><b>Ask the corner's question together.</b> Shared goals: are we aiming at the same thing, the same way? Two-way communication: who hasn't been heard? Promises kept: what did we say, and what did we do?</li>
+ <li><b>Keep it visible.</b> Put the triangle where the team works and return to it. A corner that held last quarter can come under stress this quarter.</li>
+ </ol>
+ <div class="pair">
+ <div class="pcard"><div class="lab">What it gives a team</div><h4>A common language</h4><p>One shared way to articulate issues and points of friction, so people describe the same problem with the same words.</p></div>
+ <div class="pcard um"><div class="lab">What it prevents</div><h4>Misdiagnosis</h4><p>A broken promise treated as a communication problem gets more messaging. A goals problem treated as a trust problem gets team building. Neither fixes the corner that is actually under stress.</p></div>
+ </div>
+ </div>
+</section>
+
+<!-- FALSE ALIGNMENT -->
+<section id="alignment">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The false alignment problem</div>
+ <h2>Teams that think they're aligned often aren't.</h2>
+ </div>
+ <div class="pov">
+ <p>Harvard Business Review's July 2026 cover story, <a href="https://hbr.org/2026/07/the-false-alignment-trap" target="_blank" rel="noopener">"The False Alignment Trap,"</a> by Julia Dhar, Kristy Ellmer, and Philip Jameson of BCG, names a pattern most change practitioners have seen. Leaders declare they are aligned when what they mean is that they aren't in one another's way. The authors argue that real agreement takes explicit answers to why, what, and how the organization is changing, and commitments leaders hold each other to.</p>
+ <p>The Trust Triangle is a practical way to test that claim. Perceived alignment lives at the top corner, but it is proven or disproven by the other two:</p>
+ </div>
+ <div class="rungs">
+ <div class="rung"><div class="lab">Shared goals and aligned strategies</div><p>Do we agree on the goal and on the route, including what we are not changing? Or are we just not in each other's way?</p></div>
+ <div class="rung"><div class="lab">Two-way communication</div><p>Has disagreement been invited and heard? Without it, alignment is silence mistaken for agreement.</p></div>
+ <div class="rung u"><div class="lab">Promises kept</div><p>Are the commitments explicit, and are we keeping them? Alignment that isn't backed by kept commitments drifts.</p></div>
+ </div>
+ <p class="brief-note">If a team rates itself strong on shared goals but weak on either of the other two corners, the alignment is probably perceived, not real.</p>
+ </div>
+</section>
+
+<!-- IN PRACTICE -->
+<section id="practice">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">In practice</div>
+ <h2>From a culture assessment to the kitchen table.</h2>
+ </div>
+ <div class="grid">
+ <div class="gcard"><div class="tag">ICANN &middot; culture and change readiness</div><h3>Reading trust across an organization</h3><p>I used the Trust Triangle as part of the culture and change readiness assessment at ICANN. The work combined one-on-one interviews with executives and board members, a working session with staff, and a culture and change report. The organization was carrying change fatigue from earlier efforts that never landed, and a new CEO's credibility was on the line before he had a track record. The triangle gave the assessment a simple way to locate where trust was under stress, and gave leaders a shared language for talking about it.</p><a class="go" href="icann.html">The ICANN work &rarr;</a></div>
+ <div class="gcard um"><div class="tag">Beyond the workplace</div><h3>It works on relationships, too</h3><p>The same three questions apply between two people. Do we want the same things, and agree on how to get there? Do we both feel heard? Have we each done what we said we would? When something feels off in a personal relationship, it usually helps to know which corner is under stress before trying to fix it.</p></div>
+ </div>
+ <div class="implic g" style="margin-top:22px">
+ <div class="lab">A companion model</div>
+ <p>The Trust Triangle pairs with the <a href="jfio-framework.html">JFIO framework</a>. Shared goals map to its Objective and Outcome stages. Two-way communication maps to Participation and the Questions stage. And promises kept is what makes psychological safety real: an organization that says it tolerates experiments but punishes misses has broken a promise, and people notice.</p>
+ </div>
+ </div>
+</section>
+
+<!-- WHERE TO GO -->
+<section id="talk">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Where to go</div>
+ <h2>Want to go further?</h2>
+ </div>
+ <div class="routes">
+ <div class="route green">
+ <h3>The change and adoption record</h3>
+ <p>The work behind this model, and the other frameworks I reach for, including the Change Lever and the change-model comparison.</p>
+ <a class="go" href="adoption-change.html">AI adoption &amp; change &rarr;</a>
+ </div>
+ <div class="route umber">
+ <h3>The companion model</h3>
+ <p>The JFIO Framework: a model for navigating uncertainty, from the business objective to what the team builds, with signals to watch along the way.</p>
+ <a class="go" href="jfio-framework.html">The JFIO Framework &rarr;</a>
+ </div>
+ </div>
+ <div class="routes" style="margin-top:16px">
+ <div class="route umber">
+ <h3>Open a conversation</h3>
+ <p>If your team says it's aligned but the work keeps stalling, let's chat.</p>
+ <a class="go" href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com &rarr;</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap fx">
+ <div class="fname">Patrick Dodson</div>
+ <div class="fmeta">Portland, OR &middot; <a href="https://www.linkedin.com/in/patrickdodson" target="_blank" rel="noopener">linkedin.com/in/patrickdodson</a> &middot; <a href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com</a></div>
+ </div>
+</footer>
+
+</body>
+</html>

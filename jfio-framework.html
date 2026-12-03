@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Framework for JFIO Work</title>
+<meta name="description" content="The JFIO framework, a model for navigating uncertainty: plan the work top to bottom, from the business objective to what the team builds, then work the plan bottom up and check progress at the signals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Perspective Suite shared shell (inlined; source: assets/suite.css) ===== */
+/* ============================================================
+ Perspective Suite - shared shell
+ Paper-and-forest design system. One frame, every page inherits.
+ Page-specific diagram CSS lives in each page's own <style> block.
+ ============================================================ */
+
+:root{
+ --ink:#181b1a; --graphite:#2b302e; --gray:#5b6360; --muted:#79817d;
+ --paper:#e9ebe9; --card:#ffffff; --line:#d4d8d5;
+ --green:#1e4d34; --green2:#2c6a48; --greenwash:#eef3ef; --greenline:#cde0d3;
+ --umber:#824f30; --umber2:#9c6741; --umberwash:#f2ebe3; --umberline:#e3d3c4;
+ --disp:"Barlow Condensed",Arial,sans-serif;
+ --body:"Inter",Arial,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+ font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--green2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.06;letter-spacing:.01em;margin:0;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--umber);margin:0 0 14px}
+.eyebrow.g{color:var(--green2)}
+
+/* ---- top bar: shared brand + suite nav ---- */
+.top{position:sticky;top:0;z-index:40;background:rgba(233,235,233,.9);
+ backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ink);font-weight:500;white-space:nowrap}
+.brand b{color:var(--green)}
+.brand a{color:inherit}
+.brand a:hover{text-decoration:none}
+.nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-left:20px}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.nav a.here{color:var(--green);font-weight:500}
+.nav a.hub{color:var(--umber)}
+@media(max-width:900px){.nav a{margin-left:14px;font-size:11px}}
+
+/* "Other perspectives" dropdown (no-JS, touch-safe via <details>) */
+.drop{position:relative;margin-left:20px}
+.drop>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary::after{content:" \25BE";color:var(--umber);margin-left:3px}
+.drop>summary:hover{color:var(--ink)}
+.drop.hascur>summary{color:var(--green);font-weight:500}
+.dropmenu{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);border:1px solid var(--line);
+ min-width:210px;padding:6px 0;box-shadow:0 8px 28px rgba(24,27,26,.12);z-index:50}
+.dropmenu a{display:block;margin:0;padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+ text-transform:uppercase;color:var(--gray)}
+.dropmenu a:hover{background:var(--greenwash);color:var(--ink);text-decoration:none}
+.dropmenu a.here{color:var(--green);font-weight:500}
+@media(max-width:900px){.drop{margin-left:14px}.drop>summary{font-size:11px}}
+
+/* ---- hero ---- */
+.hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--umber);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:700;letter-spacing:0;max-width:20ch}
+.hero .lede{font-size:19px;max-width:66ch;margin-top:22px;color:var(--graphite)}
+.hero .lede2{font-size:16px;max-width:66ch;margin-top:14px;color:var(--gray)}
+.hero .rule{width:60px;height:3px;background:var(--umber);margin:26px 0 0}
+.hero .disciplines{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .disciplines span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);
+ background:var(--card);border:1px solid var(--line);border-radius:2px;padding:5px 11px}
+
+/* ---- section shell ---- */
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:80ch;margin-bottom:32px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:600}
+.sec-head .sub{color:var(--gray);margin-top:12px;font-size:16.5px;max-width:72ch}
+
+/* ---- diagram shell (site convention) ---- */
+.dwrap{border:1px solid var(--line);background:var(--card);padding:26px 26px 28px;margin:6px 0 4px}
+.dcap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:22px}
+.dcap b{color:var(--umber)}
+.note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:20px;max-width:72ch;line-height:1.6}
+
+/* ---- reusable POV callout pair (opinionated vs observer) ---- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+.pcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);padding:20px 22px}
+.pcard.um{border-top-color:var(--umber)}
+.pcard .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pcard h4{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:8px}
+.pcard p{font-size:14px;color:var(--graphite);line-height:1.55;margin:0}
+.implic{margin-top:16px;background:var(--umberwash);border:1px solid var(--umberline);border-radius:2px;padding:22px 26px}
+.implic .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--umber);margin-bottom:8px}
+.implic p{font-size:15px;color:var(--graphite);line-height:1.6;margin:0}
+.implic.g{background:var(--greenwash);border-color:var(--greenline)}
+.implic.g .lab{color:var(--green2)}
+
+/* ---- the POV "sermon" block (first-person, opinionated) ---- */
+.pov{max-width:76ch}
+.pov p{font-size:17px;color:var(--graphite);margin:0 0 18px}
+.pov p strong{color:var(--ink);font-weight:600}
+.povmark{border-left:3px solid var(--umber);background:var(--umberwash);padding:20px 24px;margin:8px 0 24px}
+.povmark p{margin:0;font-size:17px;color:var(--graphite)}
+.povmark.g{border-left-color:var(--green);background:var(--greenwash)}
+
+/* ---- reusable maturity / readiness ladder ---- */
+.mat{display:flex;flex-direction:column;gap:6px}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);padding:16px 18px;align-items:start}
+.stage .sn{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--muted);line-height:1;text-align:center}
+.stage .sname{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:4px}
+.stage .slook{font-size:14px;color:var(--graphite);line-height:1.5;margin:0 0 8px}
+.stage .snext{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--gray);line-height:1.45}
+.stage .snext b{color:var(--umber);font-weight:500}
+.stage.top{border-color:var(--greenline);background:var(--greenwash);border-left:3px solid var(--green)}
+.stage.top .sn{color:var(--green)}
+.stage.top .snext b{color:var(--green2)}
+
+/* ---- generic content cards (record, method) ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);background:var(--card);border-top:3px solid var(--green);padding:22px 24px}
+.gcard.um{border-top-color:var(--umber)}
+.gcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.gcard h3{font-family:var(--disp);font-weight:600;font-size:21px;color:var(--ink);margin-bottom:8px}
+.gcard p{font-size:14.5px;color:var(--graphite);line-height:1.55;margin:0}
+.gcard .metrics{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.gcard .metric b{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--green);display:block;line-height:1.1}
+.gcard.um .metric b{color:var(--umber)}
+.gcard .metric span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- where to go ---- */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:680px){.routes{grid-template-columns:1fr}}
+.route{border:1px solid var(--line);background:var(--card);padding:24px}
+.route.umber{border-top:3px solid var(--umber)}
+.route.green{border-top:3px solid var(--green)}
+.route h3{font-family:var(--disp);font-weight:600;font-size:22px;margin-bottom:8px}
+.route p{font-size:15px;color:var(--gray);margin-bottom:16px}
+.route .go{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--green2)}
+
+/* ---- footer ---- */
+footer{padding:40px 0 60px}
+footer .fx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
+footer .fname{font-family:var(--disp);font-weight:600;font-size:20px;color:var(--ink)}
+footer .fmeta{font-family:var(--mono);font-size:12px;color:var(--gray)}
+
+/* ---- shared pill component (layer stacks) ---- */
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-family:var(--body);font-size:11.5px;padding:3px 9px;border-radius:2px;background:var(--card);color:var(--graphite);border:1px solid var(--line)}
+.pill.hl{background:var(--umberwash);border-color:var(--umberline);color:var(--umber);font-weight:600}
+.pill.g{background:var(--greenwash);border-color:var(--greenline);color:var(--green);font-weight:600}
+
+</style>
+<style>
+ /* VOICE: a practitioner's field note, calm and direct, in the Perspective Suite register.
+    IDEA: a facilitator's planning wall: six stages stacked, read down to plan and up to run.
+    PICTURE: the six-stage diagram, drawn inline, signals marked as the checkpoint.
+    COLOUR and TYPE: the suite's paper-and-forest system; green for the plan, umber for the delta.
+    LAYOUT: suite hero, a section index, then one reading column with wide tables and cards. */
+ :root{color-scheme:light}
+ *{min-width:0}
+ body{overflow-x:clip}
+ html{scroll-padding-top:120px}
+
+ /* section index */
+ .toc{position:sticky;top:58px;z-index:30;background:rgba(233,235,233,.94);border-bottom:1px solid var(--line)}
+ .toc .wrap{display:flex;gap:6px 18px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+ .toc a{flex:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+ .toc a:hover{color:var(--green);text-decoration:none}
+ @media(max-width:900px){.toc{position:static}}
+
+ /* lists and text */
+ .qlist{max-width:76ch;margin:6px 0 26px;padding-left:22px}
+ .qlist li{font-size:16.5px;color:var(--graphite);margin-bottom:8px;line-height:1.55}
+ .qlist li b{color:var(--ink)}
+ .qlist.walk li::marker{color:var(--umber);font-weight:600}
+ .brief-note{font-size:15px;color:var(--gray);margin-top:18px;max-width:76ch}
+ .h3{font-family:var(--disp);font-weight:600;font-size:24px;color:var(--ink);margin:40px 0 12px}
+ .h3.big{font-size:30px;margin-top:52px}
+ .sub2{color:var(--gray);font-size:15.5px;margin:-4px 0 14px}
+ .tight{margin:4px 0 14px;padding-left:20px}
+ .tight li{font-size:15px;color:var(--graphite);margin-bottom:4px}
+
+ /* diagram */
+ .dwrap{max-width:900px}
+ svg.fw{display:block;width:100%;height:auto}
+ .stg rect{fill:#fff;stroke:#c4cac6;stroke-width:1.25}
+ .stg.hl rect{fill:var(--greenwash);stroke:var(--green);stroke-width:2}
+ .stg .nm{font-family:var(--disp);font-weight:600;font-size:18px;fill:var(--ink);text-anchor:middle}
+ .stg .qq{font-family:var(--body);font-size:12.5px;fill:var(--gray);text-anchor:middle}
+ .stg.hl .qq{fill:var(--graphite)}
+ .arw{fill:none;stroke:#79817d;stroke-width:1.25}
+ .loop{fill:none;stroke:var(--umber);stroke-width:1.6;stroke-dasharray:5 4}
+ .sl,.dl{font-family:var(--disp);font-weight:600;font-size:17px;fill:var(--ink)}
+ .dl{fill:var(--umber)}
+ .sq,.dq{font-family:var(--body);font-size:12.5px;fill:var(--gray)}
+ .th{font-family:var(--body);font-size:12px;fill:var(--muted)}
+ .thr rect{stroke-width:1.25}
+ .thr.g rect{fill:var(--greenwash);stroke:var(--greenline)}
+ .thr.u rect{fill:var(--umberwash);stroke:var(--umberline)}
+ .tn{font-family:var(--disp);font-weight:600;font-size:18px;fill:var(--ink)}
+ .tq{font-family:var(--body);font-size:13px;fill:var(--graphite)}
+
+ /* stages */
+ .stage{grid-template-columns:52px minmax(0,1fr);padding:22px 24px;background:var(--card)}
+ .stage .sn{font-size:34px}
+ .stage .sname{font-size:24px}
+ .stage .slook.q{font-size:16px;color:var(--umber);font-weight:500;margin-bottom:12px}
+ .stage.top .slook.q{color:var(--green2)}
+ .sbody{font-size:15.5px;color:var(--graphite);line-height:1.6;margin:0 0 12px;max-width:74ch}
+ .pills.obj{margin:4px 0 14px;gap:6px}
+ .pills.obj .pill{font-size:13px;padding:4px 10px}
+
+ /* rungs and direction cards */
+ .rungs,.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+ @media(max-width:760px){.rungs,.dirs{grid-template-columns:minmax(0,1fr)}}
+ .rung{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--umber);padding:18px 20px}
+ .rung.g{border-top-color:var(--green);background:var(--greenwash)}
+ .rung .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+ .rung h4{font-family:var(--disp);font-weight:600;font-size:21px;margin-bottom:6px}
+ .rung p{font-size:14.5px;color:var(--graphite);margin:0 0 10px;line-height:1.5}
+ .rung dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+ .rung dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+ .rung dd{margin:0;color:var(--ink)}
+ .dirs .pcard{background:var(--card)}
+ .implic,.povmark{max-width:900px}
+
+ /* tables */
+ .tbl{width:100%;max-width:960px;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:15px;margin-top:6px}
+ .tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);text-align:left;font-weight:500;padding:12px 16px;border-bottom:2px solid var(--line);background:var(--paper)}
+ .tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--graphite);line-height:1.55}
+ .tbl td:first-child{white-space:nowrap;color:var(--ink);width:1%}
+ .tbl tr:last-child td{border-bottom:0}
+ .tbl tr.hlrow td{background:var(--greenwash)}
+ @media(max-width:600px){
+  .tbl{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .stack td{display:block;border:0;padding:3px 0;width:auto!important;white-space:normal!important}
+  .stack td:first-child{font-size:15.5px}
+  .stage{grid-template-columns:minmax(0,1fr);padding:18px}
+  .stage .sn{text-align:left;font-size:24px}
+ }
+ .hero .ast{color:var(--umber)}
+ .hero h1{max-width:none}
+ @media(min-width:601px){.hero h1{white-space:nowrap}}
+ .hero .fn{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--umber);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="wrap">
+ <div class="brand"><a href="index.html">Patrick&nbsp;Dodson&nbsp;<b>/</b>&nbsp;Experience&nbsp;Portfolio</a></div>
+ <nav class="nav">
+ <a href="adoption-change.html">Adoption &amp; Change</a>
+ <a href="gtm-bizdev.html">GTM &amp; BizDev</a>
+ <details class="drop hascur">
+ <summary>Insights</summary>
+ <div class="dropmenu">
+ <a href="data-analytics.html">Data &amp; Analytics</a>
+ <a href="ai-factory.html">AI Factory</a>
+ <a href="enterprise-ai-stack.html">Enterprise AI Stack</a>
+ <a href="ai-retail.html">AI in Retail</a>
+ <a href="cloud-computing.html">Cloud Computing</a>
+ <a href="ai-at-work.html">AI at Work</a>
+ <a href="ai-coding-tools.html">AI Coding Tools</a>
+ <a href="jfio-framework.html" class="here">The JFIO Framework</a>
+ <a href="trust-triangle.html">The Trust Triangle</a>
+ </div>
+ </details>
+ <a href="index.html" class="hub">Hub</a>
+ </nav>
+ </div>
+</div>
+
+
+<!-- HERO -->
+<header class="hero">
+ <div class="wrap">
+ <div class="kicker">Change &amp; Transformation &middot; Insights</div>
+ <h1>A Framework for JFIO<span class="ast">*</span> Work</h1>
+ <p class="fn">*Just figure it out</p>
+ <p class="lede">A model for navigating uncertainty. Plan the work top to bottom, from the business result to what the team builds. Then work the plan bottom up, and check progress at the signals.</p>
+ <p class="lede2">Competency is the ability to navigate the uncharted. When teams and organizations encounter new, ambiguous, or complex situations, they need a toolkit designed for work like this.</p>
+ <div class="rule"></div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+ <div class="wrap">
+ <a href="#problem">The problem</a>
+ <a href="#glance">At a glance</a>
+ <a href="#stages">Six stages</a>
+ <a href="#ladder">Measurement ladder</a>
+ <a href="#running">Running it</a>
+ <a href="#threads">Two threads</a>
+ <a href="#example">AI example</a>
+ <a href="#situations">Across situations</a>
+ <a href="#menu">Objective menu</a>
+ </div>
+</nav>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The problem</div>
+ <h2>Work that isn't even shaped enough for a brief.</h2>
+ </div>
+ <div class="pov">
+ <p>Uncertainty is rampant, but staying in the status quo is not a real option. The people involved aren't aligned, yet they are expected to navigate without a map or clear path, relying on the discomfort of discovery and adjustment rather than defined processes and execution.</p>
+ <p>The following framework is informed by several common change models and by more recent practices like design thinking. It evolved from two decades of designing and leading change initiatives, big and small. It provides an approach for engaging at any point in the ongoing flow of change, and a common model for understanding, diagnosing, and aligning teams and organizations as they navigate the uncharted.</p>
+ <p>The framework provides shape to the instinctual spirit of JFIO work (or JFFIO; IYKYK) by mapping out the relationships and interdependencies of six stages and the question each one asks:</p>
+ </div>
+ <ol class="qlist">
+ <li><b>Objective.</b> Which business objective does this serve?</li>
+ <li><b>Outcome.</b> What will the team see change, in its own words, that proves progress toward it?</li>
+ <li><b>Signals.</b> Who has to do what, the observable behaviors, for that outcome to be achieved?</li>
+ <li><b>Choices.</b> What does each of those people have to decide before they act?</li>
+ <li><b>Questions.</b> What do they need answered to make that decision?</li>
+ <li><b>Answers.</b> What does the team build that answers them?</li>
+ </ol>
+ <div class="pair">
+ <div class="pcard">
+ <div class="lab">Thread one</div>
+ <h4>Participation</h4>
+ <p>The team plays, and the facilitator coaches.</p>
+ </div>
+ <div class="pcard um">
+ <div class="lab">Thread two</div>
+ <h4>Succeed or learn</h4>
+ <p>Every attempt produces either progress or a lesson, and both are tracked, without judgment.</p>
+ </div>
+ </div>
+ <p class="brief-note">These stages are adaptable enough to apply to any transformational effort: change and adoption, process redesign, org design, and systems assessment.</p>
+ </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section id="glance">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The framework at a glance</div>
+ <h2>Start with the end in mind, plan the effort to achieve it, and watch signals to monitor progress or make adjustments.</h2>
+ </div>
+ <div class="dwrap">
+ <div class="dcap">Six stages, one repeating loop &middot; <b>plan the work top to bottom, work the plan bottom up</b></div>
+ <svg class="fw" viewBox="0 0 760 616" role="img" aria-label="Six stages from Objective to Answers, in a repeating loop: plan the work top to bottom, work the plan bottom up. When a signal is missing, walk back down: which choice is stuck, are new questions emerging, which answer missed.">
+ <defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6360"/></marker>
+ <marker id="au" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#824f30"/></marker>
+ </defs>
+ <g class="stg"><rect x="230" y="34" width="300" height="56" rx="2"/><text class="nm" x="380" y="58">1. Objective</text><text class="qq" x="380" y="78">Which business objective does this serve?</text></g>
+ <g class="stg"><rect x="230" y="106" width="300" height="56" rx="2"/><text class="nm" x="380" y="130">2. Outcome</text><text class="qq" x="380" y="150">What change will the team see and measure?</text></g>
+ <g class="stg hl"><rect x="230" y="178" width="300" height="56" rx="2"/><text class="nm" x="380" y="202">3. Signals: the checkpoint</text><text class="qq" x="380" y="222">Who has to do what? (Observable Behaviors)</text></g>
+ <g class="stg"><rect x="230" y="250" width="300" height="56" rx="2"/><text class="nm" x="380" y="274">4. Choices</text><text class="qq" x="380" y="294">What must each person decide before acting?</text></g>
+ <g class="stg"><rect x="230" y="322" width="300" height="56" rx="2"/><text class="nm" x="380" y="346">5. Questions</text><text class="qq" x="380" y="366">What do they need to understand to decide?</text></g>
+ <g class="stg"><rect x="230" y="394" width="300" height="56" rx="2"/><text class="nm" x="380" y="418">6. Answers</text><text class="qq" x="380" y="438">What does the team build to drive the work?</text></g>
+
+ <text class="sl" x="560" y="52">Plan the work</text>
+ <text class="sq" x="560" y="70">top to bottom:</text>
+ <text class="sq" x="560" y="86">start with the end</text>
+ <path d="M572 100V418Q572 447 601 447H622" class="arw" marker-end="url(#ar)"/>
+ <text class="sl" x="740" y="452" text-anchor="end">Work the plan</text>
+ <text class="sq" x="740" y="470" text-anchor="end">bottom up: each rung</text>
+ <text class="sq" x="740" y="486" text-anchor="end">builds the one above</text>
+ <path d="M724 430V73Q724 44 695 44H676" class="arw" marker-end="url(#ar)"/>
+
+ <path d="M230 206H212V422H228" class="loop" marker-end="url(#au)"/>
+ <circle cx="212" cy="278" r="3.5" fill="#824f30"/><circle cx="212" cy="350" r="3.5" fill="#824f30"/>
+ <text class="dl" x="24" y="250">Signal missing?</text>
+ <text class="dq" x="24" y="270">Find the delta:</text>
+ <text class="dq" x="24" y="286">what changed?</text>
+ <text class="dq" x="24" y="308">Which choice is stuck?</text>
+ <text class="dq" x="24" y="330">Are new questions</text>
+ <text class="dq" x="24" y="346">emerging?</text>
+ <text class="dq" x="24" y="368">Which answer missed?</text>
+
+ <text class="th" x="24" y="514">Running through every stage</text>
+ <g class="thr g"><rect x="24" y="526" width="352" height="64" rx="2"/><text class="tn" x="42" y="552">Participation</text><text class="tq" x="42" y="573">The team plays; the facilitator coaches.</text></g>
+ <g class="thr u"><rect x="392" y="526" width="344" height="64" rx="2"/><text class="tn" x="410" y="552">Succeed or learn</text><text class="tq" x="410" y="573">Track attempts and lessons, not only wins.</text></g>
+ </svg>
+ </div>
+ <p class="note">Plan from Objective down to Answers. Once the work is live, each stage produces the one above it. Signals are the checkpoint: when one is missing, walk back down to find the stuck choice, the new questions emerging, or the answer that missed.</p>
+ </div>
+</section>
+
+<!-- SIX STAGES -->
+<section id="stages">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The six stages</div>
+ <h2>Each stage answers one question and hands its answer to the next.</h2>
+ <p class="sub">Planning runs top to bottom.</p>
+ </div>
+ <div class="mat">
+ <div class="stage">
+ <div class="sn">1</div>
+ <div>
+ <div class="sname">Objective</div>
+ <p class="slook q">Which business objective does this serve?</p>
+ <p class="sbody">Anchor the effort to one of five business objectives. Nearly every organization is chasing some version of these:</p>
+ <div class="pills obj"><span class="pill">Make money</span><span class="pill">Save time</span><span class="pill">Save energy</span><span class="pill">Save money or avoid losses</span><span class="pill">Feel a sense of personal accomplishment</span></div>
+ <p class="sbody">This is the language of the CEO and CFO. It is also a lagging metric. Revenue, cost, and margin take months or quarters to move, which is too slow to steer by.</p>
+ <p class="sbody">Each objective also works at two levels: the organization and the individual. For the organization, represented by the relevant executive, it is the collective result: more revenue, less cost, faster delivery. For each person in the effort, it is the personal version: hitting a number, getting time back, owning a win. That personal win gives them a reason to act, which is why it shows up again in Choices and Questions.</p>
+ </div>
+ </div>
+ <div class="stage">
+ <div class="sn">2</div>
+ <div>
+ <div class="sname">Outcome</div>
+ <p class="slook q">What will we see change, in the team's own words?</p>
+ <p class="sbody">Translate the objective into outcomes the team can observe and measure in weeks or months. "Save time" becomes "reduced cycle time on proposals." "Make money" becomes "faster sales cycles." The objective menu at the end lists the common phrasings for each objective. These measures can also be qualitative: time spent on lower-value tasks, employee satisfaction with their role, or progress on an initiative.</p>
+ <p class="sbody">This is the stage most teams skip, and it is why their efforts stall. The objective is too far away to act on or feel connected to. The outcome is close enough to plan for and adjust as new information comes in.</p>
+ </div>
+ </div>
+ <div class="stage top">
+ <div class="sn">3</div>
+ <div>
+ <div class="sname">Signals</div>
+ <p class="slook q">Who has to do what? (Observable Behaviors)</p>
+ <p class="sbody">Name the stakeholders and personas, and the behaviors each must show for the outcome to happen. These are the <b>who-dos</b>. A good signal is:</p>
+ <ul class="tight">
+ <li><b>Observable.</b> Someone could see it or count it.</li>
+ <li><b>Attributable.</b> It belongs to a named group or persona.</li>
+ <li><b>Linked.</b> You can explain how it produces the outcome.</li>
+ </ul>
+ <p class="sbody">Signals are measured by number or by description. They are your leading indicators. They let you move with confidence early and change course when they do not appear.</p>
+ <p class="sbody">Signals also include attempts that did not work. When a team tries something and drops it because it did not produce the outcome, that is behavior worth recording and celebrating. In the pursuit of the new, there are no failures. Those are experiences born of engagement. They are critical to expose, investigate, and learn from, free of judgment or fear.</p>
+ </div>
+ </div>
+ <div class="stage">
+ <div class="sn">4</div>
+ <div>
+ <div class="sname">Choices</div>
+ <p class="slook q">What does each person have to decide?</p>
+ <p class="sbody">A confused mind hesitates or resists. Before anyone adopts a new behavior, they have to decide to. Name that decision for each persona, in their words: "I will try this on a real task this week." "I will route this approval through the new process."</p>
+ <p class="sbody">The empathy map belongs here. It shows what each persona sees, hears, thinks, feels, fears, and hopes. It reveals what stands between them and the choice.</p>
+ </div>
+ </div>
+ <div class="stage">
+ <div class="sn">5</div>
+ <div>
+ <div class="sname">Questions</div>
+ <p class="slook q">What do they need answered?</p>
+ <p class="sbody">The empathy map surfaces the questions each persona would ask before deciding. Write them in the persona's words. Then group and order them in the sequence the persona needs them answered.</p>
+ <p class="sbody">This is where survive and thrive matter, in Kotter's terms. A person in survive mode asks about threat: "Will this replace me? Will I look foolish learning it?" A person in thrive mode asks about opportunity: "What could I do with the time back?" The work is to answer the survive questions honestly so people can move to the thrive ones.</p>
+ <p class="sbody">Honesty about risk is part of the answer. If the organization says it tolerates experiments but punishes misses, people will see the gap. They will stay in survive mode no matter what the messaging says.</p>
+ </div>
+ </div>
+ <div class="stage">
+ <div class="sn">6</div>
+ <div>
+ <div class="sname">Answers</div>
+ <p class="slook q">What does the team build that answers them?</p>
+ <p class="sbody">Only now do you know what to make. An answer can be a communications effort, a solution design, a process change, a tool, a role, or a structure. Its form follows the questions it has to answer.</p>
+ <p class="sbody">The people who will live with the answer build it. If they only receive it, they judge it like consumers. If they help make it, they defend it.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- MEASUREMENT LADDER -->
+<section id="ladder">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The measurement ladder</div>
+ <h2>Three rungs, each faster than the one above it.</h2>
+ </div>
+ <div class="pov">
+ <p>The common outcome phrasings make a strong middle rung, but they are not the who-dos themselves. "Reduced cycle time" describes a result of behavior, not a behavior. No one can be seen doing "reduced cycle time." People can be seen approving within two days, using the shared template, or skipping a redundant review. Those are the who-dos. Cycle time is what they add up to.</p>
+ </div>
+ <div class="rungs">
+ <div class="rung"><div class="lab">Rung 1</div><h4>Objective</h4><p>One of the five business objectives.</p><dl><dt>Watched by</dt><dd>The CEO and CFO</dd><dt>Moves in</dt><dd>Quarters to years</dd></dl></div>
+ <div class="rung"><div class="lab">Rung 2</div><h4>Outcome</h4><p>The objective in the team's words, a metric or milestone.</p><dl><dt>Watched by</dt><dd>The sponsor and team leads</dd><dt>Moves in</dt><dd>Weeks to months</dd></dl></div>
+ <div class="rung g"><div class="lab">Rung 3</div><h4>Signals</h4><p>Observable behaviors of named stakeholders.</p><dl><dt>Watched by</dt><dd>The team itself</dd><dt>Moves in</dt><dd>Days to weeks</dd></dl></div>
+ </div>
+ <p class="brief-note">Each rung needs a stated link to the one above. If the team cannot say why a signal produces an outcome, the signal is activity, not progress.</p>
+ <div class="implic">
+ <div class="lab">Seat counts are a common trap</div>
+ <p>In AI adoption, leaders often track seats used. A used seat is an input. It indicates access, not outcome. The signal is what people do with the seat. The outcome is what that work changes.</p>
+ </div>
+ <h3 class="h3">Worked ladders</h3>
+ <p class="sub2">These are illustrations of the structure. Each team writes its own.</p>
+ <table class="tbl stack">
+ <thead><tr><th>Objective</th><th>Outcome</th><th>Signals (who-dos)</th></tr></thead>
+ <tbody>
+ <tr><td data-l="Objective"><b>Save time</b></td><td data-l="Outcome">Reduced cycle time on client proposals</td><td data-l="Signals">Account leads start from the shared template. Approvers respond within two business days. Reviewers flag issues in the first draft, not the last.</td></tr>
+ <tr><td data-l="Objective"><b>Make money</b></td><td data-l="Outcome">Faster sales cycles</td><td data-l="Signals">Sellers bring a reframing insight to first meetings. Sponsors introduce the economic buyer by the second meeting.</td></tr>
+ <tr><td data-l="Objective"><b>Save money</b></td><td data-l="Outcome">Lower employee turnover on frontline teams</td><td data-l="Signals">Managers hold monthly one-on-ones. New hires name a peer buddy in week one.</td></tr>
+ <tr><td data-l="Objective"><b>Save energy</b></td><td data-l="Outcome">Better operational efficiency in onboarding</td><td data-l="Signals">Hiring managers submit complete requests the first time. IT provisions before day one.</td></tr>
+ <tr><td data-l="Objective"><b>Personal accomplishment</b></td><td data-l="Outcome">Teams own and improve their own processes</td><td data-l="Signals">Teams propose a process change each quarter. Teams make time for innovation and protect it.</td></tr>
+ </tbody>
+ </table>
+ <p class="brief-note">The personal accomplishment row reads differently. Its signals are often the same behaviors that drive the other four objectives. When a team improves a process it owns, it saves time and feels the win. That overlap is a feature: an effort that serves both levels is easier to sustain.</p>
+ </div>
+</section>
+
+<!-- RUNNING IT -->
+<section id="running">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Running it</div>
+ <h2>Plan the work top to bottom. Work the plan bottom up.</h2>
+ <p class="sub">The framework is read in two directions, and the learning loop uses both.</p>
+ </div>
+ <div class="dirs">
+ <div class="pcard"><div class="lab">Direction one</div><h4>Plan the work top to bottom</h4><p>Objective, Outcome, Signals, Choices, Questions, Answers. This is "start with the end." It keeps the team from building an answer before it knows the question.</p></div>
+ <div class="pcard"><div class="lab">Direction two</div><h4>Work the plan bottom up</h4><p>Once the work is under way, cause and effect run the other way. The answers address the questions. Answered questions make the choices easier. Choices made show up as signals. Signals add up to the outcome, and the outcome moves the objective.</p></div>
+ <div class="pcard um"><div class="lab">When signals miss</div><h4>Diagnose from Signals down</h4><p>The signals are the checkpoint. Review them on the team's regular meeting rhythm. When a who-do is not showing up, do not push harder on the answer. Walk back down the chain.</p></div>
+ </div>
+ <h3 class="h3">Walk back down the chain, in order</h3>
+ <ol class="qlist walk">
+ <li><b>Is it the right signal?</b> Does this behavior really drive the outcome? Can we see it, or are we measuring the wrong thing?</li>
+ <li><b>Which choice is stuck?</b> Which persona has not decided, and what are they deciding instead?</li>
+ <li><b>Which question is unanswered?</b> What is the persona still asking? Is it a survive question we have not addressed honestly?</li>
+ <li><b>Which answer missed?</b> Did the answer reach them? Did they help build it? Does it answer the question they actually have?</li>
+ </ol>
+ <div class="povmark"><p>The fix is usually one rung below where the problem shows. A missing behavior is rarely solved by more communication. It is usually solved by finding the question the communication did not answer.</p></div>
+
+ <h3 class="h3">Time and cadence</h3>
+ <div class="pov">
+ <p>Planning can take as little as one facilitated working day. The team leaves with its objective, outcomes, signals, personas, and a first set of answers to build. Execution runs inside the team's existing meeting rhythm, not as a separate program. Signals are reviewed weekly, biweekly, or monthly, depending on how fast they can move.</p>
+ <p>Each review is a Plus/Delta. Every delta starts the walk back down the chain.</p>
+ </div>
+ <div class="pair">
+ <div class="pcard"><div class="lab">Plus</div><h4>What showed up</h4><p>Which signals showed up, and what worked.</p></div>
+ <div class="pcard um"><div class="lab">Delta</div><h4>What to change</h4><p>Which signals are missing, and what to change.</p></div>
+ </div>
+
+ <h3 class="h3">What to track at each review</h3>
+ <table class="tbl stack">
+ <thead><tr><th>Track</th><th>Example</th></tr></thead>
+ <tbody>
+ <tr><td data-l="Track"><b>Signals seen</b></td><td data-l="Example">14 of 20 account leads started from the shared template this month.</td></tr>
+ <tr><td data-l="Track"><b>Signals missing</b></td><td data-l="Example">Approvers are still taking a week.</td></tr>
+ <tr><td data-l="Track"><b>Attempts that did not work</b></td><td data-l="Example">Team B piloted a shorter template and dropped it. Reviewers needed the risk section.</td></tr>
+ <tr><td data-l="Track"><b>What we learned</b></td><td data-l="Example">The template needs a risk section. Approvers are waiting on legal, not ignoring the queue.</td></tr>
+ <tr><td data-l="Track"><b>What changes next</b></td><td data-l="Example">Add the section. Bring legal into the next build session.</td></tr>
+ </tbody>
+ </table>
+ <p class="brief-note">The examples are illustrative. The third and fourth rows matter as much as the first. A review that only counts successes teaches people to hide misses. A review that records attempts and lessons, without judgment, teaches people to keep trying. You either succeed or you learn.</p>
+ </div>
+</section>
+
+<!-- TWO THREADS -->
+<section id="threads">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">The two threads</div>
+ <h2>Participation: the team plays, the facilitator coaches.</h2>
+ </div>
+ <div class="pov">
+ <p>You can't outsource your change effort. You can bring in outside experts to coach and facilitate, but your team plays the game. Even the best athletes have coaches. A coach designs the practice, helps the team shape its game plan, and reviews the tape afterward. The coach never takes the field.</p>
+ <p>Each change effort is a finite game, with an outcome the team can reach. The business itself is an infinite game: the goal is to keep playing, and to get better at it each time. A good coach helps the team do both. They run this effort well, and they build the capacity to run the next one.</p>
+ <p>Participation is not a stage. It runs through all six:</p>
+ </div>
+ <table class="tbl stack">
+ <thead><tr><th>Stage</th><th>What participation looks like</th></tr></thead>
+ <tbody>
+ <tr><td data-l="Stage"><b>Objective</b></td><td data-l="Participation">Leaders name the objective together and agree on which one leads.</td></tr>
+ <tr><td data-l="Stage"><b>Outcome</b></td><td data-l="Participation">The team writes the outcome in its own words, not the sponsor's or the consultant's.</td></tr>
+ <tr><td data-l="Stage"><b>Signals</b></td><td data-l="Participation">The people whose behavior is in question help name the signals and how to observe them.</td></tr>
+ <tr><td data-l="Stage"><b>Choices</b></td><td data-l="Participation">Personas are built with real people in the room, not from assumptions.</td></tr>
+ <tr><td data-l="Stage"><b>Questions</b></td><td data-l="Participation">Questions are gathered in the personas' own words, through silent capture and conversation.</td></tr>
+ <tr><td data-l="Stage"><b>Answers</b></td><td data-l="Participation">The people who will live with the answer design it, test it, and revise it.</td></tr>
+ </tbody>
+ </table>
+ <div class="pov" style="margin-top:24px">
+ <p>The reason is practical. People who receive a change judge it like consumers. People who build it defend it. "Buy-in" asks people to accept something already made. Participation gives them agency over something still being made, and it lets them shape the change using their own experience and expertise.</p>
+ <p>The facilitator's job is to make that possible: design the sessions, ask the hard questions, hold the structure, and keep the work moving. Facilitating is not the same as supplying the answers.</p>
+ </div>
+
+ <h3 class="h3 big">Succeed or learn</h3>
+ <div class="pov"><p>Psychological safety becomes real when it shows up in what gets measured. Three places carry it:</p></div>
+ <div class="rungs">
+ <div class="rung"><div class="lab">In Signals</div><p>Attempts that did not work are tracked as data, without blame.</p></div>
+ <div class="rung"><div class="lab">In Questions</div><p>Risk is discussed honestly. The organization's real tolerance for missteps has to match what it says.</p></div>
+ <div class="rung"><div class="lab">In Answers</div><p>People have real agency to try, adjust, and try again.</p></div>
+ </div>
+ <div class="povmark g"><p>A miss is an experiment that produced a lesson. A team that hides its misses stops learning. A team that logs them gets faster at finding what works.</p></div>
+ </div>
+</section>
+
+<!-- AI EXAMPLE -->
+<section id="example">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Worked example</div>
+ <h2>AI adoption: seats bought, value unproven.</h2>
+ <p class="sub">An organization has bought AI tools for a large workforce. Seat usage is low, and leaders want to know whether the investment is paying off. This is a classic JFIO effort: no brief, a vague goal, and a metric that measures access, not value. The example is illustrative.</p>
+ </div>
+ <table class="tbl stack">
+ <thead><tr><th>Stage</th><th>What the team works out</th></tr></thead>
+ <tbody>
+ <tr><td data-l="Stage"><b>Objective</b></td><td data-l="Team">Organization: save time, so the same team can take on more client work. Individual: less time on the tedious parts of the job, more on the work people find meaningful.</td></tr>
+ <tr><td data-l="Stage"><b>Outcome</b></td><td data-l="Team">Faster turnaround on client deliverables. Hours reclaimed each week and reinvested in higher-value work. Qualitative: people report less time on low-value tasks and more confidence with the tools.</td></tr>
+ <tr class="hlrow"><td data-l="Stage"><b>Signals</b></td><td data-l="Team">Team members hand a real, tedious task to AI each week. They share the prompts and approaches that worked, and the attempts that did not. Managers open staff meetings by asking "what did you try?" and treat a missed attempt as worth discussing.</td></tr>
+ <tr><td data-l="Stage"><b>Choices</b></td><td data-l="Team">"I will try this on a real task this week, not a test." "I will share what I tried, even if it did not work."</td></tr>
+ <tr><td data-l="Stage"><b>Questions</b></td><td data-l="Team">Survive: "Will this replace me? Will I look slow learning it? What if it is wrong and I am blamed?" Thrive: "What would I do with five hours back? Which part of my job could I finally get to?"</td></tr>
+ <tr><td data-l="Stage"><b>Answers</b></td><td data-l="Team">Teams pick their own tedious tasks to start with. Peers run short show-and-tell sessions. Leaders state plainly how mistakes made while learning will be treated. Time saved is visibly reinvested, not quietly absorbed into more work.</td></tr>
+ <tr><td data-l="Stage"><b>Cadence</b></td><td data-l="Team">Planned in a one-day working session. Signals reviewed with a Plus/Delta in the team's existing biweekly meeting.</td></tr>
+ </tbody>
+ </table>
+ <div class="implic" style="margin-top:22px">
+ <div class="lab">What a Plus/Delta review might find</div>
+ <p>Two weeks in, the team runs its Plus/Delta in the regular staff meeting. Plus: people are sharing approaches, and several logged attempts led to better prompts. Delta: weekly use on real work is flat. Walking back down the chain: the signal is right. The stuck choice is "I will try it on real work." The unanswered question is a survive question: "What happens if it gets something wrong in front of a client?" The answer that missed was a training program. It taught features but did not address the risk. The fix is a clear review rule, built with the teams, for when AI output needs a second look.</p>
+ </div>
+ </div>
+</section>
+
+<!-- ACROSS SITUATIONS -->
+<section id="situations">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Across JFIO situations</div>
+ <h2>The six questions stay the same. Only the nouns change.</h2>
+ </div>
+ <div class="grid">
+ <div class="gcard"><div class="tag">Situation</div><h3>Change and adoption</h3><p><b>Outcome:</b> use that produces value, not just access. <b>Signals:</b> people applying the new way to real work. <b>Answers:</b> enablement, peer networks, leader behaviors, communications.</p></div>
+ <div class="gcard"><div class="tag">Situation</div><h3>Process redesign</h3><p><b>Outcome:</b> cycle time, quality, rework. <b>Signals:</b> the handoffs and approvals that actually happen. <b>Answers:</b> a redesigned process, roles, templates, decision rights.</p></div>
+ <div class="gcard um"><div class="tag">Situation</div><h3>Org design</h3><p><b>Outcome:</b> speed of decisions, clear accountability. <b>Signals:</b> who decides what, and how fast. <b>Answers:</b> structure, decision rights, operating rhythm.</p></div>
+ <div class="gcard um"><div class="tag">Situation</div><h3>Systems assessment</h3><p><b>Outcome:</b> what the system should make possible. <b>Signals:</b> how people really use it, including workarounds. <b>Answers:</b> requirements, configuration, retirement, or training.</p></div>
+ </div>
+ <p class="brief-note">In every case the hardest part is the front end: agreeing on the outcome and naming the signals. The framework's value is giving the team a structured way to do that before anyone starts building.</p>
+ <h3 class="h3 big">How it sits beside other change models</h3>
+ <div class="pov">
+ <p>Most published change models, from Lewin to Kotter to Prosci ADKAR, describe the order a program unfolds in. This framework is a different kind of tool. It is the logic each phase of those programs has to satisfy to change behavior. It fits inside them rather than replacing them.</p>
+ <p>The closest relatives are behavior-first models. BJ Fogg's method starts by selecting target behaviors. Luthans and Kreitner start by identifying and measuring key behaviors. Both start where this framework's Signals stage does. The <a href="adoption-change.html">Change Lever</a> sits alongside it: it sizes the change and the organization's capacity, and helps choose an activation strategy that will not break the beam.</p>
+ </div>
+ </div>
+</section>
+
+<!-- OBJECTIVE MENU -->
+<section id="menu">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Appendix</div>
+ <h2>The objective menu.</h2>
+ <p class="sub">The five objectives and the common ways clients phrase them, adapted from the XPLANE Account Services Field Guide. Use the phrasings as starting points for the Outcome stage. The team should rewrite them in its own words.</p>
+ </div>
+ <table class="tbl stack">
+ <thead><tr><th>Objective</th><th>Common phrasings</th></tr></thead>
+ <tbody>
+ <tr><td data-l="Objective"><b>Make money</b></td><td data-l="Phrasings">Increase revenue or profitability. Identify new revenue streams. Increase market share. Faster sales cycles. Improve marketing and sales. Enhance customer loyalty. Improve customer retention. Increase competitive differentiation.</td></tr>
+ <tr><td data-l="Objective"><b>Save time</b></td><td data-l="Phrasings">Faster time to market. Reduced cycle time. Faster response time. Faster time to profitability.</td></tr>
+ <tr><td data-l="Objective"><b>Save energy</b></td><td data-l="Phrasings">Improve operational efficiency. Integrate operations globally. Improve asset utilization.</td></tr>
+ <tr><td data-l="Objective"><b>Save money or avoid losses</b></td><td data-l="Phrasings">Decrease costs. Decrease operating expenses. Reduce cost of goods sold. Minimize risk. Decrease employee turnover.</td></tr>
+ <tr><td data-l="Objective"><b>Personal accomplishment</b></td><td data-l="Phrasings">Revitalize the organization. Improve a process. Own an outcome. Create time for innovation.</td></tr>
+ </tbody>
+ </table>
+ <p class="brief-note">Loyalty and retention could sit under "make money" or "avoid losses." Place them where the team's case is strongest.</p>
+ </div>
+</section>
+
+<!-- WHERE TO GO -->
+<section id="talk">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Where to go</div>
+ <h2>Want to go further?</h2>
+ </div>
+ <div class="routes">
+ <div class="route green">
+ <h3>The change and adoption record</h3>
+ <p>The work behind this model, and the other frameworks I reach for, including the Change Lever and the change-model comparison.</p>
+ <a class="go" href="adoption-change.html">AI adoption &amp; change &rarr;</a>
+ </div>
+ <div class="route umber">
+ <h3>The companion model</h3>
+ <p>The Trust Triangle: a diagnostic for locating where trust is at risk, so a team can name the friction before it hardens into resistance.</p>
+ <a class="go" href="trust-triangle.html">The Trust Triangle &rarr;</a>
+ </div>
+ </div>
+ <div class="routes" style="margin-top:16px">
+ <div class="route umber">
+ <h3>Open a conversation</h3>
+ <p>If your team is facing work nobody has written a brief for yet, that is a conversation I would like to have.</p>
+ <a class="go" href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com &rarr;</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap fx">
+ <div class="fname">Patrick Dodson</div>
+ <div class="fmeta">Portland, OR &middot; <a href="https://www.linkedin.com/in/patrickdodson" target="_blank" rel="noopener">linkedin.com/in/patrickdodson</a> &middot; <a href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com</a></div>
+ </div>
+</footer>
+
+</body>
+</html>
