@@ -22,7 +22,9 @@ Patrick's experience portfolio, the Perspective Suite. A static HTML site with n
 ## Content rules
 
 - Never print register tiers on a page. They shape how a page is written and nothing more.
-- Every claim about Patrick comes from Resume_Canon.md. That file is not in this repo: Patrick pastes the text or says where it lives. Do not write claims from memory.
+- Every claim about Patrick comes from Resume_Canon.md. Do not write claims from memory.
+- The canon is not in this repo. The live copy is in Patrick's synced Google Drive, in the `My Drive (...)` folder in his home folder for his personal Gmail account, at `IDEAVERSE/EFFORTS/Projects/The Hunt/Library/Resume_Canon.md`. Read it from there, and check its version line at the top. Ignore older copies elsewhere in Drive (archives, past searches, v3.9 and earlier).
+- When a rule here and the current canon disagree on wording about Patrick, the canon wins. Point out the conflict.
 - Do not add numbers, clients or credentials that are not in the canon. When unsure, ask.
 - Framing: Patrick designs, specifies, directs, tests and runs. Claude writes the code. Never "developer," never "multi-agent."
 
