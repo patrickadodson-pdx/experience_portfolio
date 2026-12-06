@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Dodson, How I work with AI</title>
+<meta name="description" content="Patrick Dodson: how I design and run AI workflows, with written skills, scheduled routines, and an approval step before anything leaves the building.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Perspective Suite shared shell (inlined; source: assets/suite.css) ===== */
+/* ============================================================
+ Perspective Suite - shared shell
+ Paper-and-forest design system. One frame, every page inherits.
+ Page-specific diagram CSS lives in each page's own <style> block.
+ ============================================================ */
+
+:root{
+ --ink:#181b1a; --graphite:#2b302e; --gray:#5b6360; --muted:#79817d;
+ --paper:#e9ebe9; --card:#ffffff; --line:#d4d8d5;
+ --green:#1e4d34; --green2:#2c6a48; --greenwash:#eef3ef; --greenline:#cde0d3;
+ --umber:#824f30; --umber2:#9c6741; --umberwash:#f2ebe3; --umberline:#e3d3c4;
+ --disp:"Barlow Condensed",Arial,sans-serif;
+ --body:"Inter",Arial,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+ font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--green2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.06;letter-spacing:.01em;margin:0;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--umber);margin:0 0 14px}
+.eyebrow.g{color:var(--green2)}
+
+/* ---- top bar: shared brand + suite nav ---- */
+.top{position:sticky;top:0;z-index:40;background:rgba(233,235,233,.9);
+ backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ink);font-weight:500;white-space:nowrap}
+.brand b{color:var(--green)}
+.brand a{color:inherit}
+.brand a:hover{text-decoration:none}
+.nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-left:20px}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.nav a.here{color:var(--green);font-weight:500}
+.nav a.hub{color:var(--umber)}
+@media(max-width:900px){.nav a{margin-left:14px;font-size:11px}}
+
+/* "Other perspectives" dropdown (no-JS, touch-safe via <details>) */
+.drop{position:relative;margin-left:20px}
+.drop>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.05em;
+ text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary::after{content:" \25BE";color:var(--umber);margin-left:3px}
+.drop>summary:hover{color:var(--ink)}
+.drop.hascur>summary{color:var(--green);font-weight:500}
+.dropmenu{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);border:1px solid var(--line);
+ min-width:210px;padding:6px 0;box-shadow:0 8px 28px rgba(24,27,26,.12);z-index:50}
+.dropmenu a{display:block;margin:0;padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+ text-transform:uppercase;color:var(--gray)}
+.dropmenu a:hover{background:var(--greenwash);color:var(--ink);text-decoration:none}
+.dropmenu a.here{color:var(--green);font-weight:500}
+@media(max-width:900px){.drop{margin-left:14px}.drop>summary{font-size:11px}}
+/* phone: brand on its own line, nav below, dropdown spans the bar */
+@media(max-width:700px){
+ .top .wrap{height:auto;flex-wrap:wrap;row-gap:6px;padding-top:10px;padding-bottom:10px;position:relative}
+ .brand{flex:1 1 100%}
+ .nav{flex:1 1 100%;justify-content:flex-start;gap:6px 16px}
+ .nav a,.drop{margin-left:0}
+ .drop{position:static}
+ .dropmenu{left:16px;right:16px;top:calc(100% + 2px);min-width:0}
+}
+
+/* ---- hero ---- */
+.hero{padding:70px 0 54px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--umber);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:700;letter-spacing:0;max-width:20ch}
+.hero .lede{font-size:19px;max-width:66ch;margin-top:22px;color:var(--graphite)}
+.hero .lede2{font-size:16px;max-width:66ch;margin-top:14px;color:var(--gray)}
+.hero .rule{width:60px;height:3px;background:var(--umber);margin:26px 0 0}
+.hero .disciplines{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .disciplines span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);
+ background:var(--card);border:1px solid var(--line);border-radius:2px;padding:5px 11px}
+
+/* ---- section shell ---- */
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:80ch;margin-bottom:32px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:600}
+.sec-head .sub{color:var(--gray);margin-top:12px;font-size:16.5px;max-width:72ch}
+
+/* ---- diagram shell (site convention) ---- */
+.dwrap{border:1px solid var(--line);background:var(--card);padding:26px 26px 28px;margin:6px 0 4px}
+.dcap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:22px}
+.dcap b{color:var(--umber)}
+.note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:20px;max-width:72ch;line-height:1.6}
+
+/* ---- reusable POV callout pair (opinionated vs observer) ---- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+.pcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);padding:20px 22px}
+.pcard.um{border-top-color:var(--umber)}
+.pcard .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pcard h4{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:8px}
+.pcard p{font-size:14px;color:var(--graphite);line-height:1.55;margin:0}
+.implic{margin-top:16px;background:var(--umberwash);border:1px solid var(--umberline);border-radius:2px;padding:22px 26px}
+.implic .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--umber);margin-bottom:8px}
+.implic p{font-size:15px;color:var(--graphite);line-height:1.6;margin:0}
+.implic.g{background:var(--greenwash);border-color:var(--greenline)}
+.implic.g .lab{color:var(--green2)}
+
+/* ---- the POV "sermon" block (first-person, opinionated) ---- */
+.pov{max-width:76ch}
+.pov p{font-size:17px;color:var(--graphite);margin:0 0 18px}
+.pov p strong{color:var(--ink);font-weight:600}
+.povmark{border-left:3px solid var(--umber);background:var(--umberwash);padding:20px 24px;margin:8px 0 24px}
+.povmark p{margin:0;font-size:17px;color:var(--graphite)}
+.povmark.g{border-left-color:var(--green);background:var(--greenwash)}
+
+/* ---- reusable maturity / readiness ladder ---- */
+.mat{display:flex;flex-direction:column;gap:6px}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);padding:16px 18px;align-items:start}
+.stage .sn{font-family:var(--disp);font-weight:700;font-size:26px;color:var(--muted);line-height:1;text-align:center}
+.stage .sname{font-family:var(--disp);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:4px}
+.stage .slook{font-size:14px;color:var(--graphite);line-height:1.5;margin:0 0 8px}
+.stage .snext{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--gray);line-height:1.45}
+.stage .snext b{color:var(--umber);font-weight:500}
+.stage.top{border-color:var(--greenline);background:var(--greenwash);border-left:3px solid var(--green)}
+.stage.top .sn{color:var(--green)}
+.stage.top .snext b{color:var(--green2)}
+
+/* ---- generic content cards (record, method) ---- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);background:var(--card);border-top:3px solid var(--green);padding:22px 24px}
+.gcard.um{border-top-color:var(--umber)}
+.gcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.gcard h3{font-family:var(--disp);font-weight:600;font-size:21px;color:var(--ink);margin-bottom:8px}
+.gcard p{font-size:14.5px;color:var(--graphite);line-height:1.55;margin:0}
+.gcard .metrics{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.gcard .metric b{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--green);display:block;line-height:1.1}
+.gcard.um .metric b{color:var(--umber)}
+.gcard .metric span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* ---- where to go ---- */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:680px){.routes{grid-template-columns:1fr}}
+.routes.onecol{grid-template-columns:1fr}
+.route{border:1px solid var(--line);background:var(--card);padding:24px}
+.route.umber{border-top:3px solid var(--umber)}
+.route.green{border-top:3px solid var(--green)}
+.route h3{font-family:var(--disp);font-weight:600;font-size:22px;margin-bottom:8px}
+.route p{font-size:15px;color:var(--gray);margin-bottom:16px}
+.route .go{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--green2)}
+
+/* ---- footer ---- */
+footer{padding:40px 0 60px}
+footer .fx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
+footer .fname{font-family:var(--disp);font-weight:600;font-size:20px;color:var(--ink)}
+footer .fmeta{font-family:var(--mono);font-size:12px;color:var(--gray)}
+
+/* ---- shared pill component (layer stacks) ---- */
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-family:var(--body);font-size:11.5px;padding:3px 9px;border-radius:2px;background:var(--card);color:var(--graphite);border:1px solid var(--line)}
+.pill.hl{background:var(--umberwash);border-color:var(--umberline);color:var(--umber);font-weight:600}
+.pill.g{background:var(--greenwash);border-color:var(--greenline);color:var(--green);font-weight:600}
+
+</style>
+<style>
+ /* ai-practice.html: page-specific CSS */
+ .gcard .tag{color:var(--gray)}
+ .gcard p+p{margin-top:12px}
+ .flow{list-style:none;margin:8px 0 0;padding:0;display:flex;align-items:stretch;gap:30px}
+ .flow li{flex:1 1 0;min-width:0;position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--green);padding:16px 16px 18px}
+ .flow li.gate{border-top-color:var(--umber);background:var(--umberwash)}
+ .flow .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+ .flow h3{font-family:var(--disp);font-weight:600;font-size:21px;margin:4px 0 6px;color:var(--ink)}
+ .flow li.gate h3{color:var(--umber)}
+ .flow p{font-size:14px;line-height:1.45;color:var(--graphite);margin:0}
+ .flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-23px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:16px;color:var(--gray)}
+ @media(max-width:760px){
+  .flow{flex-direction:column;gap:28px}
+  .flow li:not(:last-child)::after{content:"\2193";right:auto;top:auto;left:50%;bottom:-25px;transform:translateX(-50%)}
+ }
+</style>
+</head>
+<body>
+
+<div class="top">
+ <div class="wrap">
+ <div class="brand"><a href="index.html">Patrick&nbsp;Dodson&nbsp;<b>/</b>&nbsp;Experience&nbsp;Portfolio</a></div>
+ <nav class="nav">
+ <a href="adoption-change.html">Adoption &amp; Change</a>
+ <a href="gtm-bizdev.html">GTM &amp; BizDev</a>
+ <a href="ai-practice.html" class="here">AI Practice</a>
+ <details class="drop">
+ <summary>Insights</summary>
+ <div class="dropmenu">
+ <a href="data-analytics.html">Data &amp; Analytics</a>
+ <a href="ai-factory.html">AI Factory</a>
+ <a href="enterprise-ai-stack.html">Enterprise AI Stack</a>
+ <a href="ai-retail.html">AI in Retail</a>
+ <a href="cloud-computing.html">Cloud Computing</a>
+ <a href="ai-at-work.html">AI at Work</a>
+ <a href="ai-coding-tools.html">AI Coding Tools</a>
+ <a href="jfio-framework.html">The JFIO (Just Figure It Out) Framework</a>
+ <a href="trust-triangle.html">The Trust Triangle</a>
+ </div>
+ </details>
+ <a href="index.html" class="hub">Hub</a>
+ </nav>
+ </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+ <div class="wrap">
+ <div class="kicker">AI Practice &middot; How I work with AI</div>
+ <h1>I design AI workflows that run my BD pipeline, content, and research.</h1>
+ <p class="lede">Claude does the work. I set the rules, the gates, and the judgment calls. The system lives in an Obsidian vault I own, with 31 written skills, scheduled routines, and an approval step before anything leaves the building.</p>
+ <div class="rule"></div>
+ <div class="disciplines">
+ <span>AI workflow &amp; operating-system design</span>
+ <span>Skill authoring</span>
+ <span>Human-in-the-loop approval design</span>
+ <span>Scheduled AI routines</span>
+ <span>Knowledge architecture for AI</span>
+ <span>Connectors with scoped actions</span>
+ </div>
+ </div>
+</header>
+
+<!-- WHAT I BUILT -->
+<section id="built">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">What I built</div>
+ <h2>My own system, not a client engagement.</h2>
+ <p class="sub">A personal AI operating system on Claude that manages my job search, consulting pipeline, content, learning, and household operations.</p>
+ </div>
+ <div class="grid">
+ <div class="gcard">
+ <div class="tag">AI operating system</div>
+ <h3>Written skills in a vault I own</h3>
+ <p>An Obsidian vault on Google Drive, built on the LYT ACE framework with an AI operating layer, holds 31 skills as written notes. The notes are the source of truth, and Claude plugins and account skills are built from them. The AI is a swappable tool layer over content I own.</p>
+ </div>
+ <div class="gcard">
+ <div class="tag">Job-search plugin</div>
+ <h3>Six skills with quality gates</h3>
+ <p>I authored and packaged a six-skill job-search plugin: posting sweep and triage against a written rubric, application package build checked by automated quality gates, warm-path referral mapping, interview prep and debrief from meeting transcripts, a weekly pipeline review, and reference-library sync, with the pipeline recorded in Airtable.</p>
+ <p>I designed and run a multi-agent workflow for my job search: an orchestrator hands each application to separate agents that frame, outline, draft, check it against my record, and read it cold, with a stop for my approval before anything is drafted.</p>
+ </div>
+ <div class="gcard">
+ <div class="tag">Connected workflows</div>
+ <h3>One system across my tools</h3>
+ <p>Connected workflows run across Gmail, Google Calendar, Google Drive, Airtable, Clay, lemlist, Buffer, and Granola. A content studio drafts LinkedIn posts and a newsletter from my idea bank and pushes approved posts to Buffer. Phone voice capture runs through a Siri shortcut into an Airtable inbox that feeds the Daily Brief.</p>
+ </div>
+ <div class="gcard">
+ <div class="tag">Learning system</div>
+ <h3>A curriculum I run every week</h3>
+ <p>Scheduled AI routines turn the newsletters I follow and the social posts I save into a weekly digest. The strongest material becomes reusable infographics, and new terms go into a running glossary with plain-language definitions.</p>
+ <p>Fridays are dedicated learning time: I review the digest and work through it as a curriculum, with hands-on labs to try new tools and techniques and a review step, and write what I learned back into the Obsidian wiki that serves as my knowledge management system.</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section id="governed">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow g">How it is governed</div>
+ <h2>Nothing leaves without my yes.</h2>
+ </div>
+ <div class="pov">
+ <p>I built approval gates into every workflow by design. Nothing is sent, posted, spent, or deleted without my explicit yes.</p>
+ <p>Decisions reach me as numbered items with lettered options, recommended first, on a database-backed Daily Brief page that a scheduled routine prepares each morning.</p>
+ <p>Sensitive material is fenced off, and client material is excluded.</p>
+ </div>
+ </div>
+</section>
+
+<!-- CLIENT -->
+<section id="client">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">What this means for a client</div>
+ <h2>The same discipline, applied to AI.</h2>
+ </div>
+ <div class="pov">
+ <div class="povmark g">
+ <p>It is the same discipline I have used for two decades in change and adoption, applied to AI: clear process, clear decision rights, and people in charge of the outcome.</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">How work moves</div>
+ <h2>From capture to action, with one gate.</h2>
+ </div>
+ <ol class="flow" aria-label="How work moves through the system, in five steps">
+ <li><div class="n">01</div><h3>Capture</h3><p>Voice notes, saved posts, and the newsletters I follow.</p></li>
+ <li><div class="n">02</div><h3>Skills</h3><p>Written rules and quality gates do the work.</p></li>
+ <li><div class="n">03</div><h3>Daily Brief</h3><p>Numbered items with lettered options, recommended first.</p></li>
+ <li class="gate"><div class="n">04</div><h3>My yes</h3><p>Nothing is sent, posted, spent, or deleted without it.</p></li>
+ <li><div class="n">05</div><h3>Action</h3><p>The approved work goes out.</p></li>
+ </ol>
+ </div>
+</section>
+
+<!-- WHERE TO GO -->
+<section id="talk">
+ <div class="wrap">
+ <div class="sec-head">
+ <div class="eyebrow">Where to go</div>
+ <h2>Let's talk about what you're building.</h2>
+ </div>
+ <div class="routes">
+ <div class="route green">
+ <h3>The same discipline, applied to change</h3>
+ <p>Fifteen years making complex change land inside enterprises, now grounded in building AI systems firsthand.</p>
+ <a class="go" href="adoption-change.html">AI adoption &amp; change &rarr;</a>
+ </div>
+ <div class="route umber">
+ <h3>Open a conversation</h3>
+ <p>If your team is putting AI to work and wants clear process, clear decision rights, and people in charge of the outcome, let's chat.</p>
+ <a class="go" href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com &rarr;</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap fx">
+ <div class="fname">Patrick Dodson</div>
+ <div class="fmeta">Portland, OR &middot; <a href="https://www.linkedin.com/in/patrickdodson" target="_blank" rel="noopener">linkedin.com/in/patrickdodson</a> &middot; <a href="mailto:patrick.a.dodson@gmail.com">patrick.a.dodson@gmail.com</a></div>
+ </div>
+</footer>
+
+</body>
+</html>
