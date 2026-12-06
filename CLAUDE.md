@@ -6,6 +6,11 @@ Standing brief for Claude Code in this repo. Read it at the start of every sessi
 
 Patrick's experience portfolio, the Perspective Suite. A static HTML site with no build step, published by GitHub Pages from `main` at https://patrickadodson-pdx.github.io/experience_portfolio/. Anything pushed to `main` goes live in a minute or two.
 
+## Who edits this repo
+
+- Only Claude Code on Patrick's Mac, working in `~/Code/experience_portfolio`, commits to or pushes this repo. Decided December 5, 2026.
+- Any other session (a cloud session, claude.ai, Cowork, a scheduled routine) must not commit, push, or open pull requests here. Write the change up instead, with the page, the exact text and the reason, so Patrick can bring it to Claude Code.
+
 ## Start of every session
 
 - Run `git pull` first, in case another session changed the repo.
